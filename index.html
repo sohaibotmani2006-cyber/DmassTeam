@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">DMASS | Your Business</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for modern aesthetic and accessibility */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* Light background */
+            color: #1e293b;
+            transition: all 0.5s ease-in-out;
+        }
+        .header-bg {
+            background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%); /* Deep Blue Gradient */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: white;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .text-arabic {
+            font-family: 'Amiri', serif; /* A common, elegant Arabic font */
+        }
+        /* Style for the floating button */
+        #whatsappButton {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body id="body">
+
+    <!-- Header & Navigation --><header class="header-bg p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- LOGO: Replaced SVG with Image Placeholder reflecting DMASS brand style and name --><a href="#" class="font-bold text-white flex items-center space-x-3" id="logo">
+                <img src="https://placehold.co/40x40/0A3D62/C0D9D9?text=DM" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/40x40/0A3D62/C0D9D9?text=DM';" 
+                     alt="DMASS Logo" 
+                     class="w-10 h-10 rounded-full border-2 border-cyan-400 shadow-xl"/>
+                <span class="text-white text-2xl font-extrabold">DMASS</span>
+            </a>
+            
+            <!-- Language Switcher --><div class="flex space-x-2">
+                <button onclick="setLanguage('en')" class="lang-button p-2 text-white bg-indigo-500 rounded-lg hover:bg-indigo-600 transition duration-300">EN</button>
+                <button onclick="setLanguage('fr')" class="lang-button p-2 text-white bg-indigo-500 rounded-lg hover:bg-indigo-600 transition duration-300">FR</button>
+                <button onclick="setLanguage('ar')" class="lang-button p-2 text-white bg-indigo-500 rounded-lg hover:bg-indigo-600 transition duration-300 text-arabic">عربي</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area --><main class="container mx-auto p-4 md:p-8">
+
+        <!-- Hero Section --><section class="text-center py-16 bg-white rounded-xl shadow-lg mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4" id="heroHeading"></h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto" id="heroSubheading"></p>
+            <a href="#services" class="inline-block px-8 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105" id="heroButton"></a>
+        </section>
+
+        <!-- Services Section --><section id="services" class="py-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-gray-800" id="servicesTitle"></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Photocopying & Printing --><div class="service-card p-6 rounded-xl border border-gray-200">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
+                        <!-- Icon: Printer/Copying --><div class="w-24 h-24 flex items-center justify-center bg-indigo-100 rounded-full shadow-md flex-shrink-0">
+                            <svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m4 4v-4m-3 4h6m-12 0h2m-2 0a2 2 0 012-2h4a2 2 0 012 2m-10 0h12"></path>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h3 class="text-2xl font-semibold mb-2 text-indigo-700" id="service1Title"></h3>
+                            <p class="text-gray-500 mb-4" id="service1Desc"></p>
+                            <ul id="service1Features" class="list-disc pl-5 text-gray-600">
+                                <!-- Features populated by JS --></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Presentation School / Design --><div class="service-card p-6 rounded-xl border border-gray-200">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
+                        <!-- Icon: Monitor/Design --><div class="w-24 h-24 flex items-center justify-center bg-green-100 rounded-full shadow-md flex-shrink-0">
+                            <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-4 1v-2l1-4h4l1-1h4l2 3h2l-4 1m-1-5a2 2 0 100-4 2 2 0 000 4zM16 4h-4a2 0 00-2 2v4a2 0 002 2h4a2 0 002-2V6a2 2 0 00-2-2z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h3 class="text-2xl font-semibold mb-2 text-green-700" id="service2Title"></h3>
+                            <p class="text-gray-500 mb-4" id="service2Desc"></p>
+                            <ul id="service2Features" class="list-disc pl-5 text-gray-600">
+                                <!-- Features populated by JS --></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Delivery Services --><div class="service-card p-6 rounded-xl border border-gray-200">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
+                        <!-- Icon: Delivery Truck/Scooter --><div class="w-24 h-24 flex items-center justify-center bg-yellow-100 rounded-full shadow-md flex-shrink-0">
+                            <svg class="w-12 h-12 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-4 8v3m0 0v3m0-3h3m-3 0h-3M9 20l2-2 2 2m4 0l-2-2-2 2m-4-8a4 4 0 100-8 4 4 0 000 8zM5 21v-4a2 2 0 012-2h10a2 2 0 012 2v4h-14z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h3 class="text-2xl font-semibold mb-2 text-yellow-700" id="service3Title"></h3>
+                            <p class="text-gray-500 mb-4" id="service3Desc"></p>
+                            <ul id="service3Features" class="list-disc pl-5 text-gray-600">
+                                <!-- Features populated by JS --></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Pricing Section --><section id="pricing" class="py-12 bg-white rounded-xl shadow-lg mt-12 p-6 md:p-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800" id="pricingTitle"></h2>
+            
+            <!-- Table/Pricing Card Structure --><div class="space-y-8 max-w-4xl mx-auto">
+                
+                <!-- Pricing Card 1: Copying --><div class="p-4 border-l-4 border-blue-600 bg-blue-50 rounded-lg shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-700" id="priceCategory1"></h3>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2 border-b border-blue-200">
+                        <div id="priceItem1_1"></div>
+                        <div id="priceValue1_1" class="text-right font-bold text-blue-900"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2 border-b border-blue-200">
+                        <div id="priceItem1_2"></div>
+                        <div id="priceValue1_2" class="text-right font-bold text-blue-900"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2">
+                        <div id="priceItem1_3"></div>
+                        <div id="priceValue1_3" class="text-right font-bold text-blue-900"></div>
+                    </div>
+                </div>
+
+                <!-- Pricing Card 2: Design & Finishing --><div class="p-4 border-l-4 border-green-600 bg-green-50 rounded-lg shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 text-green-700" id="priceCategory2"></h3>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2 border-b border-green-200">
+                        <div id="priceItem2_1"></div>
+                        <div id="priceValue2_1" class="text-right font-bold text-green-900"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2">
+                        <div id="priceItem2_2"></div>
+                        <div id="priceValue2_2" class="text-right font-bold text-green-900"></div>
+                    </div>
+                </div>
+
+                <!-- Pricing Card 3: Delivery Services --><div class="p-4 border-l-4 border-yellow-600 bg-yellow-50 rounded-lg shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 text-yellow-700" id="priceCategory3"></h3>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2 border-b border-yellow-200">
+                        <div id="priceItem3_1"></div>
+                        <div id="priceValue3_1" class="text-right font-bold text-yellow-900"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-gray-700 p-2">
+                        <div id="priceItem3_2"></div>
+                        <div id="priceValue3_2" class="text-right font-bold text-yellow-900"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section --><section id="contact" class="py-12 bg-white rounded-xl shadow-lg mt-12 p-6 md:p-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800" id="contactTitle"></h2>
+            <div class="max-w-xl mx-auto space-y-4 text-center">
+                <p id="contactEmail" class="text-lg text-gray-600">
+                    <strong id="emailLabel">Email:</strong> <a href="mailto:sohaibotmani2006@gmail.com" class="text-blue-600 hover:underline">sohaibotmani2006@gmail.com</a>
+                </p>
+                <p id="contactPhone" class="text-lg text-gray-600">
+                    <strong id="phoneLabel">Phone:</strong> +212 777 467 304
+                </p>
+                <!-- The address has been removed --></div>
+            <!-- The disclaimer note has been removed --></section>
+
+    </main>
+
+    <!-- Footer --><footer class="header-bg mt-12 py-6">
+        <div class="container mx-auto text-center text-white text-sm">
+            <!-- Updated brand name in footer -->&copy; 2024 DMASS. <span id="rightsReserved">All rights reserved.</span>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button (HREF points to +212777467304) --><a id="whatsappButton" href="https://wa.me/+212777467304?text=Hello%20DMASS,%20I%20have%20an%20inquiry." target="_blank" class="fixed bottom-6 right-6 z-20 bg-green-500 text-white p-3 rounded-full shadow-xl hover:bg-green-600 transition duration-300 transform hover:scale-105 flex items-center space-x-2">
+        <!-- WhatsApp Icon (inline SVG) --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-6 h-6 fill-current">
+            <path d="M380.9 97.1C339.6 57.8 283.4 33.7 224.2 33.7c-95.2 0-174.4 75.2-187.3 175.7 0 0 0 0 0 0 .1 1.7 0 3.4 .1 5.1-.1 18.7-1.1 37.5-3.2 55.4l-.4 3.7c-3.1 27.2 4.4 54.4 20.3 75.9l.4 .4 50.8 50.8 2.5 2.5c23.2 23.2 56.4 33.7 89.2 33.7 34.2 0 67.4-10.5 95.8-33.7l2.5-2.5 50.8-50.8 .4-.4c15.9-21.5 23.4-48.7 20.3-75.9l-.4-3.7c-2.1-17.9-3.2-36.7-3.2-55.4 .1-1.7 0-3.4 .1-5.1 0 0 0 0 0 0C399.7 172.3 392.2 131.2 380.9 97.1zM224.2 466.7c-8.9 0-17.7-1.2-26.2-3.6l-114.6 30.2 30.2-114.6c-2.4-8.5-3.6-17.3-3.6-26.2 0-82.8 67.2-150 150-150s150 67.2 150 150-67.2 150-150 150zm74.8-132.8c-2.7-2.7-5.9-4.2-9.4-4.2-3.5 0-6.7 1.5-9.4 4.2l-23.8 23.8-23.8-23.8c-2.7-2.7-5.9-4.2-9.4-4.2-3.5 0-6.7 1.5-9.4 4.2l-50.4 50.4-50.4-50.4c-2.7-2.7-5.9-4.2-9.4-4.2-3.5 0-6.7 1.5-9.4 4.2-2.7 2.7-4.2 5.9-4.2 9.4 0 3.5 1.5 6.7 4.2 9.4l50.4 50.4-50.4 50.4c-2.7 2.7-4.2 5.9-4.2 9.4 0 3.5 1.5 6.7 4.2 9.4l50.4 50.4 50.4-50.4c2.7-2.7 5.9-4.2 9.4-4.2 3.5 0 6.7 1.5 9.4 4.2l50.4 50.4 50.4-50.4c2.7-2.7 4.2-5.9 4.2-9.4 0-3.5-1.5-6.7-4.2-9.4z"/>
+        </svg>
+        <span class="hidden md:inline" id="whatsappLabel"></span>
+    </a>
+
+    <script>
+        // --- Multilingual Content Data Structure ---
+        const translations = {
+            'en': {
+                dir: 'ltr',
+                title: 'DMASS | Business Services',
+                heroHeading: 'Fast, High-Quality Photocopying and Professional Presentation Design', // UPDATED
+                heroSubheading: 'We are your trusted partner for academic efficiency. From high-volume document reproduction to bespoke, professional presentation design, we provide the tools and expertise to make your content shine.',
+                heroButton: 'View Our Services',
+                servicesTitle: 'Our Key Services',
+                service1Title: 'High-Volume Digital Photocopying & Printing', // ALREADY CORRECT
+                service1Desc: 'Utilize our state-of-the-art digital equipment for rapid, reliable, and high-quality document reproduction. We handle everything from a single document to thousands of copies, ensuring absolute clarity and prompt delivery for students, educators, and businesses.',
+                service1Features: [
+                    'High-Speed Color and Monochrome Printing',
+                    'Large Format Plotting (Posters, Blueprints)',
+                    'Professional Finishing (Binding, Lamination, Spiral Coil)',
+                    'Secure, High-Resolution Scanning and Digitization',
+                    'Bulk Order Discounts Available'
+                ],
+                service2Title: 'Bespoke Professional Presentation Design',
+                service2Desc: 'Elevate your pitch, lecture, or report with a custom-designed presentation that visually communicates your message effectively. We specialize in transforming complex data into clear, compelling, and brand-consistent visuals for maximum impact.',
+                service2Features: [
+                    'Custom Branded Template Development',
+                    'Complex Data Visualization and Charting',
+                    'Storyboarding and Content Refinement',
+                    'PowerPoint, Keynote, and Google Slides Expertise',
+                    'Last-Minute Polish and Review Services'
+                ],
+                service3Title: 'On-Demand Document Delivery Services',
+                service3Desc: 'Ensure your critical documents and finished projects reach their destination quickly and safely. We offer reliable local delivery, optimized for academic and business environments, saving you valuable time.',
+                service3Features: [
+                    'Guaranteed Same-Day Delivery (Local Area)',
+                    'Secure and Confidential Document Handling',
+                    'Real-Time Tracking and Confirmation',
+                    'Rush Delivery Options Available',
+                    'Flexible Scheduling for Pickup and Drop-off'
+                ],
+                whatsappLabel: 'Chat on WhatsApp',
+                priceCategory1: 'Digital Photocopying & Printing (A4/A3)', // UPDATED
+                pricingTitle: 'Our Competitive Price List',
+                priceItem1_1: 'Black & White (per copy)',
+                priceValue1_1: '1.00 MAD',
+                priceItem1_2: 'Color (per copy, up to 50)',
+                priceValue1_2: '2.50 MAD',
+                priceItem1_3: 'Bulk Printing (100+ copies)',
+                priceValue1_3: '0.80 MAD / unit',
+
+                priceCategory2: 'Design & Finishing Services',
+                priceItem2_1: 'Presentation Design (per slide)',
+                priceValue2_1: '50.00 MAD',
+                priceItem2_2: 'Spiral Binding (up to 100 pages)',
+                priceValue2_2: '15.00 MAD',
+
+                priceCategory3: 'Delivery Services',
+                priceItem3_1: 'Standard Local Delivery (24h)',
+                priceValue3_1: '20.00 MAD',
+                priceItem3_2: 'Rush Same-Day Delivery',
+                priceValue3_2: '40.00 MAD',
+
+                contactTitle: 'Contact Us Today',
+                emailLabel: 'Email:',
+                phoneLabel: 'Phone:',
+                rightsReserved: 'All rights reserved.',
+                // NEW: Placeholder for easy service addition
+                futureServicePlaceholder: '.: if you want a new service write it here' 
+            },
+            'fr': {
+                dir: 'ltr',
+                title: 'DMASS | Votre Entreprise',
+                heroHeading: 'Photocopie Rapide de Haute Qualité et Conception de Présentations Professionnelles', // ALREADY CORRECT
+                heroSubheading: 'Nous sommes votre partenaire de confiance pour l\'efficacité académique. De la reproduction de documents en grand volume à la conception de présentations professionnelles sur mesure, nous fournissons les outils et l\'expertise nécessaires pour faire briller votre contenu.',
+                heroButton: 'Voir Nos Services',
+                servicesTitle: 'Nos Services Clés',
+                service1Title: 'Photocopie et Impression Numérique à Grand Volume', // ALREADY CORRECT
+                service1Desc: 'Utilisez notre équipement numérique de pointe pour une reproduction de documents rapide, fiable et de haute qualité. Nous gérons tout, d\'un seul document à des milliers d\'exemplaires, assurant une clarté absolue et une livraison rapide pour les étudiants, les éducateurs et les entreprises.',
+                service1Features: [
+                    'Impression Couleur et Monochrome Haute Vitesse',
+                    'Tracé Grand Format (Affiches, Plans)',
+                    'Finition Professionnelle (Reliure, Plastification, Spirale)',
+                    'Numérisation et Scan Sécurisés en Haute Résolution',
+                    'Remises pour les Commandes en Gros'
+                ],
+                service2Title: 'Conception de Présentations Professionnelles Sur Mesure',
+                service2Desc: 'Améliorez votre argumentaire, votre conférence ou votre rapport avec une présentation conçue sur mesure qui communique visuellement votre message de manière efficace. Nous sommes spécialisés dans la transformation de données complexes en visuels clairs, convaincants et cohérents avec votre marque pour un impact maximal.',
+                service2Features: [
+                    'Développement de Modèles de Marque Personnalisés',
+                    'Visualisation de Données et Graphiques Complexes',
+                    'Storyboarding et Affinement du Contenu',
+                    'Expertise sur PowerPoint, Keynote et Google Slides',
+                    'Services de Polissage et de Révision de Dernière Minute'
+                ],
+                service3Title: 'Services de Livraison de Documents à la Demande',
+                service3Desc: 'Assurez-vous que vos documents cruciaux et vos projets finis parviennent à destination rapidement et en toute sécurité. Nous offrons une livraison locale fiable, optimisée pour les environnements académiques et professionnels, vous faisant gagner un temps précieux.',
+                service3Features: [
+                    'Livraison Garantie le Jour Même (Zone Locale)',
+                    'Gestion Sécurisée et Confidentielle des Documents',
+                    'Suivi et Confirmation en Temps Réel',
+                    'Options de Livraison Express Disponibles',
+                    'Planification Flexible pour le Ramassage et la Dépose'
+                ],
+                whatsappLabel: 'Chat sur WhatsApp',
+                pricingTitle: 'Notre Liste de Prix Compétitifs',
+                priceCategory1: 'Photocopie et Impression Numérique (A4/A3)', // ALREADY CORRECT
+                priceItem1_1: 'Noir & Blanc (par copie)',
+                priceValue1_1: '1.00 DH',
+                priceItem1_2: 'Couleur (par copie, jusqu\'à 50)',
+                priceValue1_2: '2.50 DH',
+                priceItem1_3: 'Impression en Vrac (100+ copies)',
+                priceValue1_3: '0.80 DH / unité',
+
+                priceCategory2: 'Services de Conception et Finition',
+                priceItem2_1: 'Conception de Présentation (par diapositive)',
+                priceValue2_1: '50.00 DH',
+                priceItem2_2: 'Reliure Spirale (jusqu\'à 100 pages)',
+                priceValue2_2: '15.00 DH',
+
+                priceCategory3: 'Services de Livraison',
+                priceItem3_1: 'Livraison Locale Standard (24h)',
+                priceValue3_1: '20.00 DH',
+                priceItem3_2: 'Livraison Express le Jour Même',
+                priceValue3_2: '40.00 DH',
+
+                contactTitle: 'Contactez-nous Aujourd\'hui',
+                emailLabel: 'E-mail :',
+                phoneLabel: 'Téléphone :',
+                rightsReserved: 'Tous droits réservés.',
+                // NEW: Placeholder for easy service addition
+                futureServicePlaceholder: '.: si vous voulez un nouveau service, écrivez-le ici'
+            },
+            'ar': {
+                dir: 'rtl',
+                title: 'DMASS | خدمات أعمالك',
+                heroHeading: 'خدمات التصوير الضوئي عالية الجودة والسريعة وتصميم احترافي للعروض التقديمية', // UPDATED
+                heroSubheading: 'نحن شريكك الموثوق به لتحقيق الكفاءة الأكاديمية. بدءًا من استنساخ المستندات بكميات كبيرة وحتى تصميم العروض التقديمية الاحترافية والمخصصة، نقدم الأدوات والخبرة اللازمة لجعل محتواك يتألق.',
+                heroButton: 'شاهد خدماتنا',
+                servicesTitle: 'خدماتنا الرئيسية',
+                service1Title: 'خدمات التصوير الضوئي والطباعة الرقمية بكميات كبيرة', // UPDATED
+                service1Desc: 'استخدم معداتنا الرقمية الحديثة لنسخ المستندات بسرعة وموثوقية وجودة عالية. نتعامل مع كل شيء بدءًا من مستند واحد وحتى آلاف النسخ، مما يضمن وضوحًا مطلقًا وتسليمًا فوريًا للطلاب والمعلمين والشركات.',
+                service1Features: [
+                    'الطباعة الملونة والأحادية اللون عالية السرعة',
+                    'تخطيط الأبعاد الكبيرة (ملصقات، مخططات)',
+                    'التشطيب الاحترافي (التجليد، التغليف، اللف الحلزوني)',
+                    'المسح الضوئي والرقمنة الآمنة وعالية الدقة',
+                    'خصومات متاحة للطلبات بالجملة'
+                ],
+                service2Title: 'تصميم عروض تقديمية احترافية ومخصصة',
+                service2Desc: 'ارتقِ بعرضك الترويجي أو محاضرتك أو تقريرك من خلال عرض تقديمي مصمم خصيصًا ينقل رسالتك بصريًا بفعالية. نحن متخصصون في تحويل البيانات المعقدة إلى مرئيات واضحة ومقنعة ومتوافقة مع العلامة التجارية لتحقيق أقصى تأثير.',
+                service2Features: [
+                    'تطوير قوالب مخصصة للعلامة التجارية',
+                    'تصور البيانات والرسوم البيانية المعقدة',
+                    'صياغة القصص وصقل المحتوى',
+                    'الخبرة في PowerPoint وKeynote وGoogle Slides',
+                    'خدمات المراجعة والتحسين في اللحظات الأخيرة'
+                ],
+                service3Title: 'خدمات توصيل المستندات عند الطلب',
+                service3Desc: 'تأكد من وصول مستنداتك الهامة ومشاريعك المكتملة إلى وجهتها بسرعة وأمان. نحن نقدم خدمة توصيل محلية موثوقة، مُحسّنة للبيئات الأكاديمية والتجارية، مما يوفر لك وقتًا ثمينًا.',
+                service3Features: [
+                    'توصيل مضمون في نفس اليوم (المنطقة المحلية)',
+                    'التعامل الآمن والسري مع المستندات',
+                    'التتبع والتأكيد في الوقت الفعلي',
+                    'خيارات التوصيل العاجل متاحة',
+                    'جدولة مرنة للاستلام والتسليم'
+                ],
+                whatsappLabel: 'تحدث عبر واتساب',
+                pricingTitle: 'قائمة الأسعار التنافسية لدينا',
+                priceCategory1: 'التصوير الضوئي والطباعة الرقمية (A4/A3)', // UPDATED
+                priceItem1_1: 'أبيض وأسود (للكتابة الواحدة)',
+                priceValue1_1: '1.00 درهم',
+                priceItem1_2: 'ملون (للكتابة الواحدة، حتى 50)',
+                priceValue1_2: '2.50 درهم',
+                priceItem1_3: 'الطباعة بالجملة (100+ نسخة)',
+                priceValue1_3: '0.80 درهم / وحدة',
+
+                priceCategory2: 'خدمات التصميم والتشطيب',
+                priceItem2_1: 'تصميم العروض التقديمية (لكل شريحة)',
+                priceValue2_1: '50.00 درهم',
+                priceItem2_2: 'التجليد الحلزوني (حتى 100 صفحة)',
+                priceValue2_2: '15.00 درهم',
+                
+                priceCategory3: 'خدمات التوصيل',
+                priceItem3_1: 'التوصيل المحلي العادي (24 ساعة)',
+                priceValue3_1: '20.00 درهم',
+                priceItem3_2: 'التوصيل العاجل في نفس اليوم',
+                priceValue3_2: '40.00 درهم',
+
+                contactTitle: 'اتصل بنا اليوم',
+                emailLabel: 'البريد الإلكتروني:',
+                phoneLabel: 'الهاتف:',
+                rightsReserved: 'جميع الحقوق محفوظة.',
+                // NEW: Placeholder for easy service addition
+                futureServicePlaceholder: '.: إذا أردت خدمة جديدة، فاكتبها هنا'
+            }
+        };
+
+        // --- Core Language Switching Function ---
+        let currentLang = 'fr'; // Initialize with the desired default
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            const data = translations[lang];
+            const body = document.getElementById('body');
+            
+            // 1. Set global document direction and language
+            document.documentElement.lang = lang;
+            body.dir = data.dir;
+            
+            // 3. Update Text Content
+            document.getElementById('pageTitle').textContent = data.title;
+            document.getElementById('heroHeading').textContent = data.heroHeading;
+            document.getElementById('heroSubheading').textContent = data.heroSubheading;
+            document.getElementById('heroButton').textContent = data.heroButton;
+            document.getElementById('servicesTitle').textContent = data.servicesTitle;
+
+            // Service 1
+            document.getElementById('service1Title').textContent = data.service1Title;
+            document.getElementById('service1Desc').textContent = data.service1Desc;
+            
+            // Handle service 1 features - simplified list rendering
+            const service1FeaturesList = document.getElementById('service1Features');
+            service1FeaturesList.innerHTML = '';
+            service1FeaturesList.className = 'list-disc pl-5 text-gray-600 ' + (lang === 'ar' ? 'text-right' : 'text-left');
+            data.service1Features.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                service1FeaturesList.appendChild(li);
+            });
+
+            // Service 2
+            document.getElementById('service2Title').textContent = data.service2Title;
+            document.getElementById('service2Desc').textContent = data.service2Desc;
+
+            // Handle service 2 features - simplified list rendering
+            const service2FeaturesList = document.getElementById('service2Features');
+            service2FeaturesList.innerHTML = '';
+            service2FeaturesList.className = 'list-disc pl-5 text-gray-600 ' + (lang === 'ar' ? 'text-right' : 'text-left');
+            data.service2Features.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                service2FeaturesList.appendChild(li);
+            });
+            
+            // Service 3 (Delivery)
+            document.getElementById('service3Title').textContent = data.service3Title;
+            document.getElementById('service3Desc').textContent = data.service3Desc;
+
+            // Handle service 3 features - simplified list rendering
+            const service3FeaturesList = document.getElementById('service3Features');
+            service3FeaturesList.innerHTML = '';
+            service3FeaturesList.className = 'list-disc pl-5 text-gray-600 ' + (lang === 'ar' ? 'text-right' : 'text-left');
+            data.service3Features.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                service3FeaturesList.appendChild(li);
+            });
+            
+            // Pricing Section
+            document.getElementById('pricingTitle').textContent = data.pricingTitle;
+            
+            // Pricing Category 1: Copying
+            document.getElementById('priceCategory1').textContent = data.priceCategory1;
+            document.getElementById('priceItem1_1').textContent = data.priceItem1_1;
+            document.getElementById('priceValue1_1').textContent = data.priceValue1_1;
+            document.getElementById('priceItem1_2').textContent = data.priceItem1_2;
+            document.getElementById('priceValue1_2').textContent = data.priceValue1_2;
+            document.getElementById('priceItem1_3').textContent = data.priceItem1_3;
+            document.getElementById('priceValue1_3').textContent = data.priceValue1_3;
+            
+            // Pricing Category 2: Design
+            document.getElementById('priceCategory2').textContent = data.priceCategory2;
+            document.getElementById('priceItem2_1').textContent = data.priceItem2_1;
+            document.getElementById('priceValue2_1').textContent = data.priceValue2_1;
+            document.getElementById('priceItem2_2').textContent = data.priceItem2_2;
+            document.getElementById('priceValue2_2').textContent = data.priceValue2_2;
+
+            // Pricing Category 3: Delivery
+            document.getElementById('priceCategory3').textContent = data.priceCategory3;
+            document.getElementById('priceItem3_1').textContent = data.priceItem3_1;
+            document.getElementById('priceValue3_1').textContent = data.priceValue3_1;
+            document.getElementById('priceItem3_2').textContent = data.priceItem3_2;
+            document.getElementById('priceValue3_2').textContent = data.priceValue3_2;
+            
+            // Contact Section
+            document.getElementById('contactTitle').textContent = data.contactTitle;
+            document.getElementById('emailLabel').textContent = data.emailLabel;
+            document.getElementById('phoneLabel').textContent = data.phoneLabel;
+            
+            // Footer & WhatsApp button
+            document.getElementById('rightsReserved').textContent = data.rightsReserved;
+            document.getElementById('whatsappLabel').textContent = data.whatsappLabel;
+        }
+
+        // --- Initialize Language on load ---
+        // We ensure the function is called *after* it's fully defined.
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('fr'); // Default to French
+        });
+    </script>
+</body>
+</html>
